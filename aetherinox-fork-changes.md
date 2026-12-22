@@ -21,8 +21,15 @@ This document tracks all changes between the official CSF Firewall v15.00 (GPLv3
 
 | Repository | HEAD Commit | Date | Message |
 |------------|-------------|------|---------|
-| Official CSF | [`4793f7c`](https://github.com/centminmod/configserver-scripts/commit/4793f7c) | 2025-12-20 | update readme |
+| Official CSF | [`2a55e45`](https://github.com/centminmod/configserver-scripts/commit/2a55e45) | 2026-12-22 | Merge pull request #1 from centminmod/csf-v15-cve-patches |
 | Aetherinox Fork | [`109d7a215`](https://github.com/Aetherinox/csf-firewall/commit/109d7a215) | 2026-12-20 | fix(security): sanitize plain text logs for `upgrade` page |
+
+**Patched v15.00 copy (2026-12-22):** the official repository now also has `csf-patched/` and
+`csf-patched.tgz`, a separate copy of v15.00 with fixes for three CVEs
+([`9ca0be6`](https://github.com/centminmod/configserver-scripts/commit/9ca0be6), merged in
+[`2a55e45`](https://github.com/centminmod/configserver-scripts/commit/2a55e45)). `csf/` and `csf.tgz` are
+unchanged since [`4793f7c`](https://github.com/centminmod/configserver-scripts/commit/4793f7c), so every
+comparison in this document still uses the original v15.00 code.
 
 **Tracking source (2026-10):** fork HEAD is taken from `Aetherinox/csf-firewall`
 (`upstream/main`) directly, because the `centminmod/csf-firewall-aetherinox` mirror can
@@ -1465,7 +1472,9 @@ and `Debug.pm` was removed. All 70 Perl files pass `check-syntax` at HEAD.
 
 **CVE fixes.** The fork changelog credits 16.00 with three CVEs. The CVE records list the
 original ConfigServer code as affected with no fixed version. The matching code was
-confirmed by reading official v15.00 (`4793f7c`); no exploit was run.
+confirmed by reading official v15.00 (`4793f7c`). On AlmaLinux 8, 9 and 10 test VMs, harmless test
+commands ran through the first two on v15.00 and were blocked in the patched copy (see Repository
+State). The third was not exploited; the mapping is removed there.
 
 | CVE (CVSS 4.0) | Problem | Official v15.00 code | Fork fix |
 | -------------- | ------- | -------------------- | -------- |
