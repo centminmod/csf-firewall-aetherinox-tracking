@@ -6,10 +6,10 @@ This document tracks all changes between the official CSF Firewall v15.00 (GPLv3
 
 | Category          | Count |
 | ----------------- | ----- |
-| Modified files    | 171   |
-| New files         | 48    |
+| Modified files    | 176   |
+| New files         | 52    |
 | Files removed     | 0     |
-| Total differences | 219   |
+| Total differences | 228   |
 
 **Fork Repository:** <https://github.com/Aetherinox/csf-firewall>
 
@@ -17,16 +17,16 @@ This document tracks all changes between the official CSF Firewall v15.00 (GPLv3
 
 ---
 
-## Repository State (as of 2026-10-02)
+## Repository State (as of 2026-12-22)
 
 | Repository | HEAD Commit | Date | Message |
 |------------|-------------|------|---------|
 | Official CSF | [`4793f7c`](https://github.com/centminmod/configserver-scripts/commit/4793f7c) | 2025-12-20 | update readme |
-| Aetherinox Fork | [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1) | 2026-09-27 | feat(debug): add new module |
+| Aetherinox Fork | [`109d7a215`](https://github.com/Aetherinox/csf-firewall/commit/109d7a215) | 2026-12-20 | fix(security): sanitize plain text logs for `upgrade` page |
 
 **Tracking source (2026-10):** fork HEAD is taken from `Aetherinox/csf-firewall`
-(`upstream/main`) directly. The `centminmod/csf-firewall-aetherinox` mirror was still
-at `da3f5c13e` on 2026-10-02, 48 commits behind upstream.
+(`upstream/main`) directly, because the `centminmod/csf-firewall-aetherinox` mirror can
+lag (48 commits behind on 2026-10-02; level with upstream on 2026-12-22).
 
 **History rewrite (2026-02):** the fork rewrote its git history around February 2026;
 every rewritten commit carries a `Former-commit-id:` trailer pointing at its
@@ -42,6 +42,11 @@ The Aetherinox fork maintains versioned releases. See [all releases](https://git
 
 | Version | Date | Commit |
 |---------|------|--------|
+| [16.04](https://github.com/Aetherinox/csf-firewall/releases/tag/16.04) | 2026-12-21 | [`109d7a215`](https://github.com/Aetherinox/csf-firewall/commit/109d7a215) |
+| [16.03](https://github.com/Aetherinox/csf-firewall/releases/tag/16.03) | 2026-12-19 | [`98e1bb2dc`](https://github.com/Aetherinox/csf-firewall/commit/98e1bb2dc) |
+| [16.02](https://github.com/Aetherinox/csf-firewall/releases/tag/16.02) | 2026-12-16 | [`5d04470fc`](https://github.com/Aetherinox/csf-firewall/commit/5d04470fc) |
+| [16.01](https://github.com/Aetherinox/csf-firewall/releases/tag/16.01) | 2026-12-08 | [`058b7d2ca`](https://github.com/Aetherinox/csf-firewall/commit/058b7d2ca) |
+| [16.00](https://github.com/Aetherinox/csf-firewall/releases/tag/16.00) | 2026-12-07 | [`c10f466a0`](https://github.com/Aetherinox/csf-firewall/commit/c10f466a0) |
 | [15.10](https://github.com/Aetherinox/csf-firewall/releases/tag/15.10) | 2026-02-28 | [`4260bc811`](https://github.com/Aetherinox/csf-firewall/commit/4260bc811) |
 | [15.09](https://github.com/Aetherinox/csf-firewall/releases/tag/15.09) | 2026-02-23 | [`ba68270c4`](https://github.com/Aetherinox/csf-firewall/commit/ba68270c4) |
 | [15.08](https://github.com/Aetherinox/csf-firewall/releases/tag/15.08) | 2025-12-13 | [`0c91771d4`](https://github.com/Aetherinox/csf-firewall/commit/0c91771d4) |
@@ -60,15 +65,15 @@ The Aetherinox fork maintains versioned releases. See [all releases](https://git
 
 | Metric            | Value      |
 | ----------------- | ---------- |
-| Lines added       | 88,753     |
-| Lines removed     | 34,483     |
-| Net change        | +54,270    |
-| Fork size (differing files only) | 13,684 KB  |
-| Official size (differing files only) | 2,962 KB   |
-| Size difference   | +10,722 KB |
+| Lines added       | 143,271    |
+| Lines removed     | 56,294     |
+| Net change        | +86,977    |
+| Fork size (differing files only) | 15,260 KB  |
+| Official size (differing files only) | 3,020 KB   |
+| Size difference   | +12,240 KB |
 
 Note: size figures sum only the modified and new files compared between trees
-(full-tree byte totals are ~19,295 KB fork vs ~8,573 KB official).
+(full-tree byte totals are ~20,813 KB fork vs ~8,573 KB official).
 
 Line counts cover text files only. Binary files (5 modified, 15 new; PNG logos and
 sprites) are not line-counted. Before 2026-10-02 the 525 newline bytes inside new PNGs
@@ -77,25 +82,25 @@ newline was not (net -498).
 
 ### Most Changed Files (by commit count)
 
-Ranking covers all 171 modified files (commit counts via `git log --follow` in the
+Ranking covers all 176 modified files (commit counts via `git log --follow` in the
 fork repository). Ties are listed alphabetically.
 
 | Rank | File                                  | Commits |
 | ---- | ------------------------------------- | ------- |
-| 1    | `ConfigServer/DisplayUI.pm`           | 56      |
-| 2    | `csf.conf`                            | 41      |
-| 3    | `csf.cwp.conf`                        | 40      |
-| 4    | `csf.cyberpanel.conf`                 | 40      |
-| 5    | `csf.directadmin.conf`                | 40      |
-| 6    | `csf.generic.conf`                    | 40      |
-| 7    | `csf.interworx.conf`                  | 40      |
-| 8    | `csf.vesta.conf`                      | 40      |
-| 9    | `csf/configserver.css`                | 40      |
-| 10   | `da/images/configserver.css`          | 33      |
+| 1    | `ConfigServer/DisplayUI.pm`           | 86      |
+| 2    | `csf.conf`                            | 52      |
+| 3    | `csf.cwp.conf`                        | 51      |
+| 4    | `csf.cyberpanel.conf`                 | 51      |
+| 5    | `csf.directadmin.conf`                | 51      |
+| 6    | `csf.generic.conf`                    | 51      |
+| 7    | `csf.interworx.conf`                  | 51      |
+| 8    | `csf.vesta.conf`                      | 51      |
+| 9    | `lfd.pl`                              | 49      |
+| 10   | `csf/configserver.css`                | 41      |
 
 ---
 
-## New Files (48 files)
+## New Files (52 files)
 
 Files that exist only in the Aetherinox fork.
 
@@ -107,8 +112,12 @@ Files that exist only in the Aetherinox fork.
 | `csf-firewall-aetherinox/src/ConfigServer/Packages.pm` | Package/dependency handling module | [`858da7be3`](https://github.com/Aetherinox/csf-firewall/commit/858da7be3) |
 | `csf-firewall-aetherinox/src/ConfigServer/Perl/URI.pm` | Bundled `URI::Escape` (drops external module requirement) | [`417a7e91a`](https://github.com/Aetherinox/csf-firewall/commit/417a7e91a) |
 | `csf-firewall-aetherinox/src/ConfigServer/Sanitize.pm` | Output sanitization helpers (`html_escape`, `strip_ansi`) | [`7a8a80e6b`](https://github.com/Aetherinox/csf-firewall/commit/7a8a80e6b) |
-| `csf-firewall-aetherinox/src/ConfigServer/Debug.pm` | Leveled debug helper: `log()` writes to stderr, `getopts()`/`dump()` format text; level from `ENV{DEBUG}` (0-5); not yet imported by any module | [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1) |
-| `csf-firewall-aetherinox/src/ConfigServer/Secrets.pm` | Staged stub for secret redaction (package + `use` lines only, no subs yet); lazily required by `Debug.pm` | [`e789a9d76`](https://github.com/Aetherinox/csf-firewall/commit/e789a9d76) |
+| `csf-firewall-aetherinox/src/ConfigServer/Secrets.pm` | Secret registry and redaction for text, URLs, headers and config lines (71-line stub until 2026-10-28, now 5,554 lines); used by Logger, URLGet, License, ServerCheck, `csf.pl`, `csget.pl` | [`e789a9d76`](https://github.com/Aetherinox/csf-firewall/commit/e789a9d76) |
+| `csf-firewall-aetherinox/src/ConfigServer/DebugLocal.pm` | Terminal-only debug and diagnostics helper; replaces `Debug.pm`, removed in [`ac5a010a1`](https://github.com/Aetherinox/csf-firewall/commit/ac5a010a1) | [`741d9aa61`](https://github.com/Aetherinox/csf-firewall/commit/741d9aa61) |
+| `csf-firewall-aetherinox/src/ConfigServer/Validate.pm` | Shared input validation: ports, owners, usernames, filter characters, comments | [`baaaea9bd`](https://github.com/Aetherinox/csf-firewall/commit/baaaea9bd) |
+| `csf-firewall-aetherinox/src/ConfigServer/Aegis.pm` | Privilege and file-descriptor lockdown for Messenger (3,722 lines) | [`d7af18ee5`](https://github.com/Aetherinox/csf-firewall/commit/d7af18ee5) |
+| `csf-firewall-aetherinox/src/ConfigServer/LineFilter.pm` | Advanced allow/deny rule parser shared by `csf.pl` and `lfd.pl` | [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60) |
+| `csf-firewall-aetherinox/src/ConfigServer/License.pm` | Sponsor license check, Insiders download tokens, sponsor portal sign-in | [`c7de9b22b`](https://github.com/Aetherinox/csf-firewall/commit/c7de9b22b) |
 
 ### Dark Theme Sprite Assets (10 files)
 
@@ -170,7 +179,7 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 | File | Description | Initial Commit |
 |------|-------------|----------------|
 | `csf-firewall-aetherinox/src/regex.txt` | Custom regex patterns | [`62743b25d`](https://github.com/Aetherinox/csf-firewall/commit/62743b25d) |
-| `csf-firewall-aetherinox/src/defaults.txt` | Default values reference, read only by `ConfigServer::Config::getdefault()` (no callers yet; not merged into `loadconfig()`) | [`51f365ddb`](https://github.com/Aetherinox/csf-firewall/commit/51f365ddb) |
+| `csf-firewall-aetherinox/src/defaults.txt` | Default values reference, read only by `ConfigServer::Config::getdefault()` (display text in `ServerCheck.pm` since 16.02; not merged into `loadconfig()`) | [`51f365ddb`](https://github.com/Aetherinox/csf-firewall/commit/51f365ddb) |
 | `csf-firewall-aetherinox/src/ui/ssl-expired/server.crt` | Expired SSL cert (testing) | [`cd4a42bc4`](https://github.com/Aetherinox/csf-firewall/commit/cd4a42bc4) |
 | `csf-firewall-aetherinox/src/ui/ssl-expired/server.key` | Expired SSL key (testing) | [`cd4a42bc4`](https://github.com/Aetherinox/csf-firewall/commit/cd4a42bc4) |
 
@@ -186,6 +195,17 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 
 | Commit      | Description                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------- |
+| [`f0de3a1ad`](https://github.com/Aetherinox/csf-firewall/commit/f0de3a1ad) | feat(csf): add case sensitive flags for commands |
+| [`c942c3984`](https://github.com/Aetherinox/csf-firewall/commit/c942c3984) | refactor(csf): use fully qualified names for packages |
+| [`b0e60fa65`](https://github.com/Aetherinox/csf-firewall/commit/b0e60fa65) | refactor(csf): migrate sanitization subs to `Sanitize` module |
+| [`f8bcca447`](https://github.com/Aetherinox/csf-firewall/commit/f8bcca447) | fix(csf): remove line breaks/nul bytes from cmd args |
+| [`798c15a54`](https://github.com/Aetherinox/csf-firewall/commit/798c15a54) | fix(csf): update process now forces https / ssl |
+| [`fdacf8d1d`](https://github.com/Aetherinox/csf-firewall/commit/fdacf8d1d) | refactor(csf): migrate ansi color codes to `Logging` module |
+| [`c6d2f90cc`](https://github.com/Aetherinox/csf-firewall/commit/c6d2f90cc) | fix(cloudflare): cli joined domain args with no separator (ref #154) |
+| [`83e08c04a`](https://github.com/Aetherinox/csf-firewall/commit/83e08c04a) | refactor(csf): remove repetitive code for control panel friendly name |
+| [`058b7d2ca`](https://github.com/Aetherinox/csf-firewall/commit/058b7d2ca) | fix(csf): declare package `ConfigServer::Packages` ref #150 |
+| [`53b091228`](https://github.com/Aetherinox/csf-firewall/commit/53b091228) | refactor(csf): include additional archive checks when updating csf from tarball |
+| [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60) | refactor(csf): shared advanced rule processing across csf and lfd |
 | [`8853f98f5`](https://github.com/Aetherinox/csf-firewall/commit/8853f98f5) | fix(ui): incorrectly adding gap between first and second line in web interface           |
 | [`77df09930`](https://github.com/Aetherinox/csf-firewall/commit/77df09930) | fix(cli): detect tty for colored or clean output in responses                            |
 | [`1037e4d8a`](https://github.com/Aetherinox/csf-firewall/commit/1037e4d8a) | fix(cwp): sanitize and strip color codes for cwp version status                          |
@@ -205,6 +225,10 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 - **License Functions:** New licensing and insiders check functionality
 - **UI Fixes:** Web interface formatting improvements
 - **Security Warning:** Console warning when using default web UI credentials
+- **Updates (16.00-16.04):** `csf -u` checks the download is non-empty and a valid `.tgz`,
+  and does not restart services if `install.sh` fails; version check and download use
+  HTTPS unless `URLGET_SSL_DISABLED = "1"` (previously HTTP when `URLGET = "1"`)
+- **Advanced rules:** parsing moved to the shared `ConfigServer/LineFilter.pm`
 
 ### lfd.pl (Login Failure Daemon)
 
@@ -214,6 +238,26 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 
 | Commit      | Description                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------- |
+| [`a547e3c2c`](https://github.com/Aetherinox/csf-firewall/commit/a547e3c2c) | refactor(lfd): modernize lfd service; FQN all subs/calls |
+| [`20f32c802`](https://github.com/Aetherinox/csf-firewall/commit/20f32c802) | fix(lfd): use fully qualified name for package `AbuseIP` |
+| [`515f58181`](https://github.com/Aetherinox/csf-firewall/commit/515f58181) | fix(checkip): avoid creating expensive Net::IP objects in addr_parse (ref #153) |
+| [`82a91fa43`](https://github.com/Aetherinox/csf-firewall/commit/82a91fa43) | fix(lfd): process tracking ignored IPs with a hex starting with a letter, or zero + letter |
+| [`4aa5999fc`](https://github.com/Aetherinox/csf-firewall/commit/4aa5999fc) | fix(cpanel): detect apache status url, redact WHM private key |
+| [`888886cdf`](https://github.com/Aetherinox/csf-firewall/commit/888886cdf) | fix(lfd): report `LF_DIST_INTERVAL` for FTP and SMTP login checks #149 |
+| [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60) | refactor(csf): shared advanced rule processing across csf and lfd |
+| [`4f3389e49`](https://github.com/Aetherinox/csf-firewall/commit/4f3389e49) | feat(messenger): limit repeated listener restarts |
+| [`bc8974ece`](https://github.com/Aetherinox/csf-firewall/commit/bc8974ece) | refactor(lfd): improve apache 404 block handling |
+| [`db2ec87cd`](https://github.com/Aetherinox/csf-firewall/commit/db2ec87cd) | feat(ui): improve client access logging |
+| [`a7eb34999`](https://github.com/Aetherinox/csf-firewall/commit/a7eb34999) | fix(stats): improve lfd iptables stat errors, distinguish timeouts and errors |
+| [`74ca7bbd3`](https://github.com/Aetherinox/csf-firewall/commit/74ca7bbd3) | fix(lfd): stop hourly CC ipset refill for entries without prefixes |
+| [`6051e9b48`](https://github.com/Aetherinox/csf-firewall/commit/6051e9b48) | fix(lfd): refresh the mtime of zones the database has no entries for |
+| [`1d1bdb41d`](https://github.com/Aetherinox/csf-firewall/commit/1d1bdb41d) | fix(lfd): lfd filter rule validation |
+| [`2f10b088b`](https://github.com/Aetherinox/csf-firewall/commit/2f10b088b) | fix(lfd): add hardening for lfd iptables commands |
+| [`270a66415`](https://github.com/Aetherinox/csf-firewall/commit/270a66415) | fix(lfd): set minimum value for `LF_GLOBAL` to `300` |
+| [`3cfd119eb`](https://github.com/Aetherinox/csf-firewall/commit/3cfd119eb) | fix(lfd): validate and log reCAPTCHA unblock queue entries |
+| [`5cf8dabc5`](https://github.com/Aetherinox/csf-firewall/commit/5cf8dabc5) | fix(lfd): prepare Messenger audit log before privilege drop |
+| [`4a688f22f`](https://github.com/Aetherinox/csf-firewall/commit/4a688f22f) | fix(lfd): secure Messenger audit logging and service recovery |
+| [`f6130f186`](https://github.com/Aetherinox/csf-firewall/commit/f6130f186) | fix(lfd): improve fork tracking and cleanup logging |
 | [`a23ffc8cf`](https://github.com/Aetherinox/csf-firewall/commit/a23ffc8cf) | feat(lfd): add option `LFD_PROCESS_BIND` to restrict PID ownership checks to parent process |
 | [`c57aa3a2f`](https://github.com/Aetherinox/csf-firewall/commit/c57aa3a2f) | fix(syntax): lfd startup syntax error                                                    |
 | [`a94ca865a`](https://github.com/Aetherinox/csf-firewall/commit/a94ca865a) | chore(cfg): update `LF_INTEGRITY` minimum threshold to 120s                              |
@@ -230,6 +274,15 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
   ("Substitution pattern not terminated"), adds missing semicolons and reformats `sub portscans`
 - `LF_INTEGRITY` floor moved into `$MIN_INTEGRITY_INTERVAL = 120` (values below 120
   still revert to 300, as in official)
+- `iptablescmd()` accepts an argv array (max 128 args, 4,096 chars each); legacy string
+  commands still work and are marked `@todo` for removal
+- Advanced allow/deny rules are validated by `LineFilter`/`Validate` before use
+  (CVE-2026-65639, see the 2026-Q4 Sync section)
+- `LF_GLOBAL` and `GLOBAL_DYNDNS_INTERVAL` values below 300 are raised to 300 (was: below 60)
+- Country/ASN lists with no prefixes for one address family no longer trigger an hourly
+  refill of every `CC_*` ipset (PR #127)
+- Messenger listeners that keep failing at startup are disabled instead of looping
+- Process tracking no longer skips ignored IPs whose hex form starts with a letter or `0` + letter
 
 ### csf.conf (Main Configuration)
 
@@ -239,6 +292,17 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 
 | Commit      | Description                                                                               |
 | ----------- | ----------------------------------------------------------------------------------------- |
+| [`88ce496e9`](https://github.com/Aetherinox/csf-firewall/commit/88ce496e9) | chore(config): update control panel headers with link to new docs |
+| [`a9a2582ea`](https://github.com/Aetherinox/csf-firewall/commit/a9a2582ea) | feat(config): add new setting `URLGET_SSL_DISABLED` |
+| [`b5e5491be`](https://github.com/Aetherinox/csf-firewall/commit/b5e5491be) | chore(config): update description for setting `URLGET` |
+| [`821a8e817`](https://github.com/Aetherinox/csf-firewall/commit/821a8e817) | fix(conf):  re-write poor description for setting `UI_BLOCK_PRIVATE_NET` |
+| [`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622) | feat(ui): add CSRF protection to web ui |
+| [`902ac673d`](https://github.com/Aetherinox/csf-firewall/commit/902ac673d) | chore(cfg): update TCP and UDP port list |
+| [`d44e90c72`](https://github.com/Aetherinox/csf-firewall/commit/d44e90c72) | chore(cfg): add `RustDesk` to TCP and UDP app lists |
+| [`c7260bef9`](https://github.com/Aetherinox/csf-firewall/commit/c7260bef9) | Replace the outdated portknocking.org link in the port knocking docs |
+| [`4eb41c5f8`](https://github.com/Aetherinox/csf-firewall/commit/4eb41c5f8) | chore(cfg): update `DYNDNS` config descriptions |
+| [`76d7efeaa`](https://github.com/Aetherinox/csf-firewall/commit/76d7efeaa) | chore(cfg): update `LF_GLOBAL` and `GLOBAL_*` config descriptions |
+| [`16850fcc1`](https://github.com/Aetherinox/csf-firewall/commit/16850fcc1) | chore(conf): update local and global dyndns |
 | [`bb5235f48`](https://github.com/Aetherinox/csf-firewall/commit/bb5235f48) | chore(csf): update default settings and descriptions                                      |
 | [`5d4d9cd6d`](https://github.com/Aetherinox/csf-firewall/commit/5d4d9cd6d) | chore(cfg): update `MESSENGER` config notes                                               |
 | [`a23ffc8cf`](https://github.com/Aetherinox/csf-firewall/commit/a23ffc8cf) | feat(lfd): add option `LFD_PROCESS_BIND` to restrict PID ownership checks to parent process |
@@ -279,11 +343,17 @@ platform image directories (`csf/`, `da/images/`, `interworx/images/`, `ui/image
 | `UI_BLOCK_PRIVATE_NET`    | Block private network ranges  | -     |
 | `UI_WEBMIN_SHOW_BUTTON_CONFIG` | Show config button in Webmin module ([`a51a077ab`](https://github.com/Aetherinox/csf-firewall/commit/a51a077ab)) | -     |
 | `LFD_PROCESS_BIND`        | Restrict PID-file checks and full shutdown to the lfd parent process ([`a23ffc8cf`](https://github.com/Aetherinox/csf-firewall/commit/a23ffc8cf)) | -     |
+| `UI_CSRF`                 | CSRF token required for state-changing web UI actions ([`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622)) | -     |
+| `URLGET_SSL_DISABLED`     | Allow plain HTTP for CSF update requests ([`a9a2582ea`](https://github.com/Aetherinox/csf-firewall/commit/a9a2582ea)) | -     |
 
 The 2026-08/09 `chore(cfg)` commits only rewrite comments and descriptions
 (`LF_GLOBAL`, `GLOBAL_*`, `PT_LIMIT`, `CC_IGNORE`, `CC_LOOKUPS`, `LF_EXPLOIT`,
 `LF_DIRWATCH`, `LF_INTEGRITY`, `LOGSCANNER`, `MESSENGER*`); no existing default value
 changed.
+
+**Default changed:** `csf.conf` ships `DEBUG = "1"` since [`76d7efeaa`](https://github.com/Aetherinox/csf-firewall/commit/76d7efeaa) (official and the
+six platform confs: `"0"`). That commit is titled as a description update, so this looks
+accidental. The accepted range is now `0-5` ([`abd3f8cf8`](https://github.com/Aetherinox/csf-firewall/commit/abd3f8cf8)).
 
 ---
 
@@ -297,6 +367,28 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 
 | Commit      | Description                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------ |
+| [`109d7a215`](https://github.com/Aetherinox/csf-firewall/commit/109d7a215) | fix(security): sanitize plain text logs for `upgrade` page |
+| [`7a8df1315`](https://github.com/Aetherinox/csf-firewall/commit/7a8df1315) | fix(ui): ensure CSRF token rotates, ensure no leaks into urls |
+| [`d12a41b9f`](https://github.com/Aetherinox/csf-firewall/commit/d12a41b9f) | feat(webui): add portal button to footer |
+| [`1bfd43d58`](https://github.com/Aetherinox/csf-firewall/commit/1bfd43d58) | fix(display): padded spaces now properly counted to calculate indentation based on csf.conf |
+| [`f5eb21f19`](https://github.com/Aetherinox/csf-firewall/commit/f5eb21f19) | refactor(display): text starting with `https` turned into href within csf web ui |
+| [`e779d13e9`](https://github.com/Aetherinox/csf-firewall/commit/e779d13e9) | fix(display): force `https` / SSL on manual version update |
+| [`82f37e8d0`](https://github.com/Aetherinox/csf-firewall/commit/82f37e8d0) | fix(display): harden cluster config input in web ui |
+| [`2aa9166b7`](https://github.com/Aetherinox/csf-firewall/commit/2aa9166b7) | feat(ui): add confirmation dialog before automatic service shutdown |
+| [`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622) | feat(ui): add CSRF protection to web ui |
+| [`248f5c80e`](https://github.com/Aetherinox/csf-firewall/commit/248f5c80e) | fix(ui): encode `Cloudflare` request params |
+| [`9e089fa8d`](https://github.com/Aetherinox/csf-firewall/commit/9e089fa8d) | fix(ui): prevent false success if `csf.ignore` can't be opened |
+| [`0bfbb2871`](https://github.com/Aetherinox/csf-firewall/commit/0bfbb2871) | fix(ui): preserve settings missing from config form, instead of emptying |
+| [`5e71ce4ac`](https://github.com/Aetherinox/csf-firewall/commit/5e71ce4ac) | fix(ui): require valid ip or cidr for quick ignore |
+| [`ed38dda4a`](https://github.com/Aetherinox/csf-firewall/commit/ed38dda4a) | fix(ui): reset the match count for each log file (`$total`) |
+| [`214fe986f`](https://github.com/Aetherinox/csf-firewall/commit/214fe986f) | fix(ui): escape logs grep output |
+| [`b59f6184f`](https://github.com/Aetherinox/csf-firewall/commit/b59f6184f) | fix(security): restrict web ui files allowed to be edited |
+| [`c4d704ac5`](https://github.com/Aetherinox/csf-firewall/commit/c4d704ac5) | fix(security): prevent `grep` option injection in web ui |
+| [`9fe71c278`](https://github.com/Aetherinox/csf-firewall/commit/9fe71c278) | fix(security): escape ver and log values in web ui |
+| [`a0697f27e`](https://github.com/Aetherinox/csf-firewall/commit/a0697f27e) | fix(security): escape values in web ui output |
+| [`e0d12c5bc`](https://github.com/Aetherinox/csf-firewall/commit/e0d12c5bc) | feat(webui): restore csf upgrade interface; add `UI_UPGRADE_DISABLE` |
+| [`a8853b968`](https://github.com/Aetherinox/csf-firewall/commit/a8853b968) | fix(displayui): strip `\r`; prevent double spaced output in web interface |
+| [`c6d7b0daa`](https://github.com/Aetherinox/csf-firewall/commit/c6d7b0daa) | fix(logs): web ui button `refresh now` not sending call to ajax |
 | [`f379f0b63`](https://github.com/Aetherinox/csf-firewall/commit/f379f0b63) | Fix(#123): stray apostrophe in `<b>` tag generates invalid HTML                            |
 | [`edece43f6`](https://github.com/Aetherinox/csf-firewall/commit/edece43f6) | fix(ui): harden sponsor functionality, eliminate client-side trust                         |
 | [`d85665f70`](https://github.com/Aetherinox/csf-firewall/commit/d85665f70) | fix(ui): sanitize UI, use `textContent` instead of `innerHTML`                             |
@@ -334,6 +426,16 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 - Hardened sponsor functionality (eliminate client-side trust)
 - UI sanitization (use `textContent` over `innerHTML`)
 - Config editor select line: `<b'>$start</b>` corrected to `<b>$start</b>` (#123)
+- CSRF protection: 64-hex token in `/var/lib/csf/ui.token` (mode 0600), 12-hour rotation with
+  the previous token still accepted, constant-time compare; read-only pages need no token.
+  Enabled when `UI_CSRF` is missing or empty
+- Ignore and template editors restricted to fixed file lists (previously any `[\w.]` name)
+- Log search passes the pattern with `grep -e`, blocking option injection
+- Settings missing from a submitted config form keep their value instead of being emptied
+- Cluster config: strips quotes/newlines/NUL, rejects unknown settings, blocks
+  `CLUSTER_KEY`, `UI_PASS`, `UI_USER` when `RESTRICT_UI` is enabled
+- "Quick Ignore" requires a valid IP/CIDR (previously accepted empty or `all`)
+- CSF upgrade page works in the integrated UI by polling `/var/log/csf/csf_upgrade.log`
 
 ### DisplayResellerUI.pm
 
@@ -345,6 +447,13 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 
 | Commit      | Description                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------- |
+| [`cbb17beff`](https://github.com/Aetherinox/csf-firewall/commit/cbb17beff) | fix(urlget): force tls verification for LWP and wget (when enabled) |
+| [`727b1c3c0`](https://github.com/Aetherinox/csf-firewall/commit/727b1c3c0) | fix(urlget): enable ssl requests |
+| [`8f50b7da0`](https://github.com/Aetherinox/csf-firewall/commit/8f50b7da0) | fix(urlget): use csf setting `URLPROXY` for curl/wget |
+| [`b0945f3f2`](https://github.com/Aetherinox/csf-firewall/commit/b0945f3f2) | fix(urlget): hide urls from cmd `ps`, fail on curl/wget |
+| [`2ce1d6fb7`](https://github.com/Aetherinox/csf-firewall/commit/2ce1d6fb7) | fix(urlget): delete tmp file, prevent using across multiple sessions |
+| [`91afc1e71`](https://github.com/Aetherinox/csf-firewall/commit/91afc1e71) | fix(urlget): integrate with package `Secrets` for redaction |
+| [`155c612c7`](https://github.com/Aetherinox/csf-firewall/commit/155c612c7) | fix(urlget): preserve `$proxy` setting between requests |
 | [`975fad924`](https://github.com/Aetherinox/csf-firewall/commit/975fad924) | refactor(urlget): rename URLGet method and timeout variables                             |
 | [`049834e94`](https://github.com/Aetherinox/csf-firewall/commit/049834e94) | chore(urlget): limit max url length passed to urlget package                             |
 | [`b0e295a28`](https://github.com/Aetherinox/csf-firewall/commit/b0e295a28) | fix(urlget): reject control chars; block crlf/nul injection                              |
@@ -366,15 +475,26 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 - Timeouts moved into `$GET_TIMEOUT_CONNECT` (300s) and `$GET_TIMEOUT_ALARM` (600s);
   HTTP::Tiny alarm drops from 1200s to 600s, LWP alarm rises from 300s to 600s and the
   LWP client timeout from 30s to 300s
-- Redaction gap: the `DEBUG` log line in `_with_alarm_timeout` still prints the raw `$err`
-  (the returned error string is sanitized)
+- TLS certificates verified for all methods since 16.02: HTTP::Tiny `verify_SSL => 1`,
+  LWP `verify_hostname => 1`, wget `--check-certificate`, curl without `-k`
+  (official uses `curl -k`)
+- URLs are passed to curl/wget on stdin (`-K -`, `-i -`), so they no longer show in `ps`
+- `_url_sanitize()` replaced by `ConfigServer::Secrets`. The raw `$err` in the
+  `_with_alarm_timeout` debug line is now redacted by `Logger::logfile()`
+- Plain `http://` URLs are still accepted (`^https?://`)
 
-### Messenger.pm (2026-08 to 2026-09)
+### Messenger.pm (2026-08 to 2026-11)
 
 **Commit History:**
 
 | Commit      | Description                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------- |
+| [`4f3389e49`](https://github.com/Aetherinox/csf-firewall/commit/4f3389e49) | feat(messenger): limit repeated listener restarts |
+| [`19be2fa74`](https://github.com/Aetherinox/csf-firewall/commit/19be2fa74) | refactor(messenger): modernize sub `Messenger::start` |
+| [`2bf6d2344`](https://github.com/Aetherinox/csf-firewall/commit/2bf6d2344) | refactor(messenger): modernize initialization |
+| [`d7af18ee5`](https://github.com/Aetherinox/csf-firewall/commit/d7af18ee5) | feat(messenger): security refactor |
+| [`063567894`](https://github.com/Aetherinox/csf-firewall/commit/063567894) | fix(messenger): handle reCAPTCHA unblock file write failures |
+| [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) | fix: update callers for renamed `GetIPs` and `Sanity` deprecated subs |
 | [`8464e0081`](https://github.com/Aetherinox/csf-firewall/commit/8464e0081) | chore: push pending commits (Messenger.pm reformat, extra debug logging)                 |
 | [`0b9509a82`](https://github.com/Aetherinox/csf-firewall/commit/0b9509a82) | chore(messenger): define packages                                                        |
 | [`33682f541`](https://github.com/Aetherinox/csf-firewall/commit/33682f541) | fix(messenger): original code parentheses bug                                            |
@@ -391,6 +511,9 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
   `keys` binds tighter than `<`; v2/v3 keep the old form); the error now names
   `MESSENGER_HTTPS_CONF`
 - Added `PACKAGE_NAME` / `SUB_MESSENGER_V*` constants and `DEBUG`-gated logging
+- Messenger v1 calls `Aegis::initialize()` to drop to `MESSENGER_USER` and refuses to start if
+  that fails; workers close file descriptors that are not on an allowlist
+- After the privilege drop, logs go to `/var/log/lfd_messenger.log`
 
 ### CheckIP.pm
 
@@ -398,6 +521,10 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 
 | Commit      | Description                                                                              |
 | ----------- | ---------------------------------------------------------------------------------------- |
+| [`515f58181`](https://github.com/Aetherinox/csf-firewall/commit/515f58181) | fix(checkip): avoid creating expensive Net::IP objects in addr_parse (ref #153) |
+| [`64e3b91ed`](https://github.com/Aetherinox/csf-firewall/commit/64e3b91ed) | fix(checkip): operator precedence in `addr_parse()`; binip length ignored |
+| [`48627e673`](https://github.com/Aetherinox/csf-firewall/commit/48627e673) | fix(checkip): accept plain text IPs and CIDRs without addr_parse() |
+| [`01c7aad20`](https://github.com/Aetherinox/csf-firewall/commit/01c7aad20) | feat(checkip): expand IP parsing, conversion, and validation |
 | [`378f639f1`](https://github.com/Aetherinox/csf-firewall/commit/378f639f1) | feat: add updated checkip module                                                         |
 | [`03e635d44`](https://github.com/Aetherinox/csf-firewall/commit/03e635d44) | fix(checkip): reject IPv4 and IPv6 /0 CIDR prefixes                                      |
 
@@ -410,6 +537,8 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
   addresses that merely start with `1` are no longer treated as loopback
 - Module reformatted, `$VERSION` 1.03 → 15.11, new non-exported `tests_checkip()`
   self-test helper; exported API (`checkip`, `cccheckip`) unchanged
+- New `addr_*` helpers parse text, binary, hex and integer addresses; `addr_parse()` no longer
+  uses `Net::IP`/`Math::BigInt` (#153), and large zone lists use a fast path (PR #127)
 
 ### Logger.pm, Config.pm, GetIPs.pm, Sendmail.pm (2026-08 to 2026-09)
 
@@ -443,6 +572,59 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 - `GetIPs.pm` rewritten: `getips()` renamed to `resolve()`, `hex2ip`/`ip2hex`/`ipv4in6`
   moved in, Exporter removed (see Known Issues under Detailed Change Analysis)
 
+### ServerCheck.pm (Redesign, 2026-12)
+
+**Commit History:**
+
+| Commit      | Description |
+| ----------- | ----------- |
+| [`89ea21887`](https://github.com/Aetherinox/csf-firewall/commit/89ea21887) | fix(servercheck): reported incorrect deprecated ciphers for TLS1.1/1.2 |
+| [`fa28540c3`](https://github.com/Aetherinox/csf-firewall/commit/fa28540c3) | chore(servercheck): add additional `optional` services |
+| [`eefe307ba`](https://github.com/Aetherinox/csf-firewall/commit/eefe307ba) | feat(servercheck): add new test for csf setting `UI_CSRF` |
+| [`895f41b10`](https://github.com/Aetherinox/csf-firewall/commit/895f41b10) | fix(servercheck): properly identify servers running `cPanel` |
+| [`60bfb7346`](https://github.com/Aetherinox/csf-firewall/commit/60bfb7346) | feat(ui): redesign `servercheck` security checks and reporting |
+| [`05a489e8c`](https://github.com/Aetherinox/csf-firewall/commit/05a489e8c) | fix(servercheck): remove duplicate subroutine `servicescheck`, replaced with newer version |
+| [`0e141c0a6`](https://github.com/Aetherinox/csf-firewall/commit/0e141c0a6) | refactor(servercheck): remove tests for discontinued product `cPAddons` |
+| [`550ea0776`](https://github.com/Aetherinox/csf-firewall/commit/550ea0776) | fix(servercheck): detect php 8.6 `php -i` output |
+| [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) | fix: update callers for renamed `GetIPs` and `Sanity` deprecated subs |
+| [`fec1743e3`](https://github.com/Aetherinox/csf-firewall/commit/fec1743e3) | fix(servercheck): sub `report` truncated |
+
+**Key Changes:**
+
+- Compiles again: truncated `sub report` restored, broken `getips`/`sanity` imports fixed
+- Redesigned report and scoring, 30+ new tests (per the commit message), Nginx checks and a
+  package end-of-life map
+- Flags TLS 1.1, SSLv3, PHP <= 8.1, Perl <= 5.38, Apache <= 2.2 and Nginx <= 1.29
+- Discontinued cPAddons tests removed; PHP 8.6 `php -i` output supported
+
+### CloudFlare.pm, RegexMain.pm, KillSSH.pm, GetEthDev.pm (2026-12)
+
+**Commit History:**
+
+| Commit      | Description |
+| ----------- | ----------- |
+| [`4bd51a440`](https://github.com/Aetherinox/csf-firewall/commit/4bd51a440) | feat(cloudflare): detect missing https dependency |
+| [`facf9a4e8`](https://github.com/Aetherinox/csf-firewall/commit/facf9a4e8) | feat(cloudflare): Add token validation, informative log output |
+| [`6dfe7d80f`](https://github.com/Aetherinox/csf-firewall/commit/6dfe7d80f) | fix(cloudflare): failed requests logged an empty message (ref #154) |
+| [`7c4f675c5`](https://github.com/Aetherinox/csf-firewall/commit/7c4f675c5) | fix(cloudflare): automatic blocks never sent to CF (ref #154) |
+| [`a8c58e819`](https://github.com/Aetherinox/csf-firewall/commit/a8c58e819) | fix(regex): smtp auth parsing for additional exim log formats (ref #148) |
+| [`08472a3cf`](https://github.com/Aetherinox/csf-firewall/commit/08472a3cf) | fix(security): prevent lfd from blocking wrong login ip |
+| [`9441f5577`](https://github.com/Aetherinox/csf-firewall/commit/9441f5577) | fix(regex): match Dovecot `Inactivity during authentication` |
+| [`e79e99ff6`](https://github.com/Aetherinox/csf-firewall/commit/e79e99ff6) | fix(killssh): blocking a clients ip did not kill the current active session |
+| [`b58b54374`](https://github.com/Aetherinox/csf-firewall/commit/b58b54374) | fix(getethdev): prevent stale interface scan results |
+| [`3cf64b1ce`](https://github.com/Aetherinox/csf-firewall/commit/3cf64b1ce) | fix(getethdev): a binary without exec bit can cause lfd to crash |
+
+**Key Changes:**
+
+- `CloudFlare.pm`: lfd passes space-separated domains but the module split only on commas, so
+  automatic blocks were never sent to Cloudflare (#154); now splits on both and falls back
+  to the parent domain. The official module has the same comma-only split
+- `RegexMain.pm`: SSH failures take the address from the end of the log line
+  (`sshd_split_source()`), so a username such as `x from 8.8.8.8 port 22` cannot get another IP
+  blocked. Also matches Dovecot "Inactivity during authentication" and Exim lines with `Ci=`
+- `KillSSH.pm`: blocking an IP now ends its active SSH session
+- `GetEthDev.pm`: a configured binary without the exec bit no longer crashes lfd
+
 ### AbuseIP.pm
 
 **Commit History:**
@@ -459,21 +641,21 @@ All Perl modules in `csf-firewall-aetherinox/src/ConfigServer/` directory.
 | Module           | Primary Changes               |
 | ---------------- | ----------------------------- |
 | `CheckIP.pm`     | See CheckIP.pm section above  |
-| `CloudFlare.pm`  | Header updates, formatting    |
+| `CloudFlare.pm`  | See CloudFlare.pm section above |
 | `Config.pm`      | Config parsing; `getsingle()` (see Logger.pm section) |
-| `GetEthDev.pm`   | Network device detection      |
+| `GetEthDev.pm`   | See CloudFlare.pm section above |
 | `GetIPs.pm`      | Rewritten (see Logger.pm section, Known Issues) |
-| `KillSSH.pm`     | SSH rate limiting             |
+| `KillSSH.pm`     | See CloudFlare.pm section above |
 | `Logger.pm`      | See Logger.pm section above   |
 | `LookUpIP.pm`    | IP lookup functionality       |
 | `Messenger.pm`   | See Messenger.pm section above |
 | `Ports.pm`       | Port management               |
 | `RBLCheck.pm`    | RBL checking                  |
 | `RBLLookup.pm`   | RBL lookup                    |
-| `RegexMain.pm`   | Regex pattern matching        |
+| `RegexMain.pm`   | See CloudFlare.pm section above |
 | `Sanity.pm`      | System validation             |
 | `Sendmail.pm`    | Failed-message logging moved to `DEBUG:2` |
-| `ServerCheck.pm` | Server monitoring             |
+| `ServerCheck.pm` | See ServerCheck.pm section above |
 | `ServerStats.pm` | Statistics collection         |
 | `Service.pm`     | Service management            |
 | `Slurp.pm`       | File reading                  |
@@ -502,6 +684,9 @@ All platform configs have been modified with formatting updates and new options:
 | Change | Files | Commit |
 | ------ | ----- | ------ |
 | `LFD_PROCESS_BIND = "0"` added | all 7 `csf*.conf` | [`a23ffc8cf`](https://github.com/Aetherinox/csf-firewall/commit/a23ffc8cf) |
+| `UI_CSRF = "1"` added | all 7 `csf*.conf` | [`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622) |
+| `URLGET_SSL_DISABLED = "0"` added | all 7 `csf*.conf` | [`a9a2582ea`](https://github.com/Aetherinox/csf-firewall/commit/a9a2582ea) |
+| `DEBUG` default `"0"` → `"1"` | `csf.conf` only | [`76d7efeaa`](https://github.com/Aetherinox/csf-firewall/commit/76d7efeaa) |
 | `MESSENGERV2 = "0"` uncommented (official ships it as `#MESSENGERV2 = "0"`) | 6 platform confs (already active in `csf.conf`) | [`bb5235f48`](https://github.com/Aetherinox/csf-firewall/commit/bb5235f48) |
 | `LF_APACHE_401_PERM` line dropped during a comment reformat | `csf.cwp.conf`, `csf.cyberpanel.conf`, `csf.interworx.conf` | [`353bfe2c0`](https://github.com/Aetherinox/csf-firewall/commit/353bfe2c0) |
 | `LF_APACHE_401_PERM` line dropped during a comment reformat | `csf.vesta.conf` | [`b3a24e6fd`](https://github.com/Aetherinox/csf-firewall/commit/b3a24e6fd) |
@@ -510,7 +695,7 @@ All platform configs have been modified with formatting updates and new options:
 
 The dropped `LF_APACHE_40x_PERM` keys are still read by `lfd.pl` (`disable401`/`disable404`).
 `defaults.txt` lists both at `3600`, but nothing merges it into the loaded config
-(`getdefault()` has no callers), so on these platforms the key is undefined, `lfd.pl`
+(`getdefault()` is only used for display text in `ServerCheck.pm`), so on these platforms the key is undefined, `lfd.pl`
 sets `$perm = 1`, and `LF_APACHE_401`/`LF_APACHE_404` blocks become permanent instead of
 3600-second temporary blocks. Impact is limited to admins who enable those features
 (both default to `"0"`). Both removals landed on 2025-10-07 in config-reformat commits
@@ -537,8 +722,8 @@ look accidental.
 
 | File              | Purpose              | Changes                  |
 | ----------------- | -------------------- | ------------------------ |
-| `csf.blocklists`  | IP blocklist sources | Added AbuseIPDB template |
-| `csf.cloudflare`  | CloudFlare IP ranges | Updated ranges           |
+| `csf.blocklists`  | IP blocklist sources | Added AbuseIPDB template; CIARMY URL now `https://cinsscore.com` |
+| `csf.cloudflare`  | Cloudflare account rules | Header rewritten with setup instructions |
 | `csf.rblconf`     | RBL configuration    | Updated servers          |
 | `csf.logfiles`    | Log file locations   | Updated paths            |
 | `csf.syslogs`     | Syslog configuration | Updated settings         |
@@ -647,6 +832,19 @@ Commit [`ea9c86b60`](https://github.com/Aetherinox/csf-firewall/commit/ea9c86b60
 | `csfpre.sh`                 | POSIX compliancy refactoring                         |
 | `csfpost.sh`                | POSIX compliancy refactoring                         |
 | `install.*.sh` (7 files)    | Also copy `messenger/*.html` on install/update ([`d82b1fc68`](https://github.com/Aetherinox/csf-firewall/commit/d82b1fc68)) |
+| `global.sh` + `install.*.sh` | Shared installer code from the 7 panel scripts moved into `global.sh` ([`7c2c67ce2`](https://github.com/Aetherinox/csf-firewall/commit/7c2c67ce2), [`24c869998`](https://github.com/Aetherinox/csf-firewall/commit/24c869998), [`b6e403b8c`](https://github.com/Aetherinox/csf-firewall/commit/b6e403b8c)); install stops if systemd units fail to copy ([`0682bcab9`](https://github.com/Aetherinox/csf-firewall/commit/0682bcab9)) |
+| `extras/scripts/docker.sh` | Opt-in `--flush-accept` sets ACCEPT policies before flushing, avoiding an SSH lockout ([`1f2d5e0d9`](https://github.com/Aetherinox/csf-firewall/commit/1f2d5e0d9)) |
+
+### Apache, Logrotate and Bundled Crypt Files
+
+These five files matched official CSF until late 2026:
+
+| File | Changes | Commits |
+| ---- | ------- | ------- |
+| `apache.https.txt` | `ScriptAlias /local-bin /usr/bin` removed (CVE-2026-67402); `AllowOverride None`, document root only, `UserDir disabled` | [`e29d680fd`](https://github.com/Aetherinox/csf-firewall/commit/e29d680fd) |
+| `apache.http.txt` | Same directory restrictions (never had the `ScriptAlias`) | [`e29d680fd`](https://github.com/Aetherinox/csf-firewall/commit/e29d680fd) |
+| `lfd.logrotate` | Added a `/var/log/csf/lfd_messenger.log` stanza | [`623dd7da4`](https://github.com/Aetherinox/csf-firewall/commit/623dd7da4), [`c7de9b22b`](https://github.com/Aetherinox/csf-firewall/commit/c7de9b22b) |
+| `Crypt/Blowfish_PP.pm`, `Crypt/CBC.pm` | Whitespace and line endings only | [`c7de9b22b`](https://github.com/Aetherinox/csf-firewall/commit/c7de9b22b) |
 
 ### Messenger Web Files
 
@@ -710,6 +908,15 @@ in September 2026:
 | reCAPTCHA page hardening     | Escape reflected `REQUEST_URI`/hostnames, validate Google response ([`904d9a65f`](https://github.com/Aetherinox/csf-firewall/commit/904d9a65f)) |
 | Messenger language whitelist | `index.php` accepts only `^[a-z]{2}$` language codes ([`1e7f9ada3`](https://github.com/Aetherinox/csf-firewall/commit/1e7f9ada3)) |
 | `/0` CIDR rejection          | `checkip()`/`cccheckip()` reject IPv4/IPv6 `/0` prefixes ([`03e635d44`](https://github.com/Aetherinox/csf-firewall/commit/03e635d44)) |
+| CVE-2026-65638 fix | URL shell injection in the curl/wget fallback; first released in 16.00 ([`edb5bd01f`](https://github.com/Aetherinox/csf-firewall/commit/edb5bd01f)) |
+| CVE-2026-65639 fix | Shell injection through advanced allow/deny rules; first released in 16.00 ([`1d1bdb41d`](https://github.com/Aetherinox/csf-firewall/commit/1d1bdb41d), [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60)) |
+| CVE-2026-67402 fix | `/usr/bin` exposed as CGI by Messenger v3 HTTPS; first released in 16.00 ([`e29d680fd`](https://github.com/Aetherinox/csf-firewall/commit/e29d680fd)) |
+| Web UI CSRF tokens | `UI_CSRF`, on by default ([`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622), [`7a8df1315`](https://github.com/Aetherinox/csf-firewall/commit/7a8df1315)) |
+| Web UI file and input limits | Editable-file lists, `grep -e`, cluster config checks ([`b59f6184f`](https://github.com/Aetherinox/csf-firewall/commit/b59f6184f), [`c4d704ac5`](https://github.com/Aetherinox/csf-firewall/commit/c4d704ac5), [`82f37e8d0`](https://github.com/Aetherinox/csf-firewall/commit/82f37e8d0)) |
+| TLS verification | URLGet and `csget.pl` verify certificates ([`cbb17beff`](https://github.com/Aetherinox/csf-firewall/commit/cbb17beff), [`890c43034`](https://github.com/Aetherinox/csf-firewall/commit/890c43034)) |
+| SSH log spoofing fix | Attacker-chosen usernames cannot get another IP blocked ([`08472a3cf`](https://github.com/Aetherinox/csf-firewall/commit/08472a3cf)) |
+| Messenger lockdown | `Aegis.pm` privilege and file-descriptor limits ([`d7af18ee5`](https://github.com/Aetherinox/csf-firewall/commit/d7af18ee5)) |
+| Log redaction | `Logger` redacts secrets through `Secrets.pm` ([`51d5f7806`](https://github.com/Aetherinox/csf-firewall/commit/51d5f7806)) |
 
 ### Bug Fixes
 
@@ -729,6 +936,13 @@ in September 2026:
 | URLGet duplicate request per call        | [`57b210322`](https://github.com/Aetherinox/csf-firewall/commit/57b210322) |
 | URLGet completed-request log order       | [`1d23805ce`](https://github.com/Aetherinox/csf-firewall/commit/1d23805ce) |
 | Invalid `<b'>` HTML in config editor (#123) | [`f379f0b63`](https://github.com/Aetherinox/csf-firewall/commit/f379f0b63) |
+| `ServerCheck.pm` compile failure         | [`fec1743e3`](https://github.com/Aetherinox/csf-firewall/commit/fec1743e3) |
+| `getips` / `sanity` undefined subroutine | [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) |
+| `Packages::getcommand` undefined (#150)  | [`058b7d2ca`](https://github.com/Aetherinox/csf-firewall/commit/058b7d2ca) |
+| Cloudflare automatic blocks never sent (#154) | [`7c4f675c5`](https://github.com/Aetherinox/csf-firewall/commit/7c4f675c5) |
+| Blocking an IP did not end its SSH session | [`e79e99ff6`](https://github.com/Aetherinox/csf-firewall/commit/e79e99ff6) |
+| Hourly `CC_*` ipset refill (PR #127)     | [`74ca7bbd3`](https://github.com/Aetherinox/csf-firewall/commit/74ca7bbd3) |
+| "Refresh Now" log button                 | [`c6d7b0daa`](https://github.com/Aetherinox/csf-firewall/commit/c6d7b0daa) |
 
 ### New Integrations
 
@@ -1234,13 +1448,57 @@ CheckIP.pm and Messenger Web Files sections above.
 
 **Known issues (static analysis plus minimal Perl reproductions; not run on a live server):**
 
+| Issue | Location | Introduced | Status (2026-12-22) |
+| ----- | -------- | ---------- | ------ |
+| `ServerCheck.pm` has not compiled on `main` since `209005481` (2026-03-01); the 15.10 release copy compiles. At HEAD, `332a26cde` removed the `sub report {` header, leaving the report body at file scope and an unmatched `}` ("Unmatched right curly bracket"). `csf.pl` and `DisplayUI.pm` both `use ConfigServer::ServerCheck`, so on current `main` the `csf` command and the web UI fail to load, and `ConfigServer::ServerCheck::report()` no longer exists for its two callers. Verified by compiling each revision with stub dependencies. | `ConfigServer/ServerCheck.pm:194`; callers `csf.pl:43`, `csf.pl:6321`, `ConfigServer/DisplayUI.pm:44`, `ConfigServer/DisplayUI.pm:1139` | [`209005481`](https://github.com/Aetherinox/csf-firewall/commit/209005481), [`332a26cde`](https://github.com/Aetherinox/csf-firewall/commit/332a26cde) | Fixed: [`fec1743e3`](https://github.com/Aetherinox/csf-firewall/commit/fec1743e3) |
+| `GetIPs.pm` no longer defines `getips()` or uses Exporter, but callers still `use ConfigServer::GetIPs qw(getips)`. The import compiles silently and the call dies with `Undefined subroutine`. In Messenger v1 the call sits inside the child's `eval`, so a reCAPTCHA unblock request fails silently (Google returns a hostname). The `whmcheck` call (cPanel, hostname nameservers) will die the same way once `ServerCheck.pm` compiles again. | `ConfigServer/Messenger.pm:535` (`messenger`), `ConfigServer/ServerCheck.pm:1365` (`whmcheck`); unused import in `RBLCheck.pm:37` | [`371ff5eea`](https://github.com/Aetherinox/csf-firewall/commit/371ff5eea) | Fixed: [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) |
+| Same failure mode, older: `ServerCheck.pm` does `use ConfigServer::Sanity qw(sanity)` and calls `sanity()` for each `csf.conf` setting in `firewallcheck`, but `Sanity.pm` no longer exports it (official does). Once `ServerCheck.pm` compiles again, every Server Security Check report will die here. | `ConfigServer/ServerCheck.pm:37`, `ConfigServer/ServerCheck.pm:466` | [`3659719ca`](https://github.com/Aetherinox/csf-firewall/commit/3659719ca) (2026-03-05) | Fixed: [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) |
+| Language hardening from `index.php` was not applied to `index.recaptcha.php`, which still uses `substr(HTTP_ACCEPT_LANGUAGE,0,2)` with `file_exists()`. It still sets `CURLOPT_SSL_VERIFYPEER` to `false` for the Google verify call. | `messenger/index.recaptcha.php` | pre-existing (official) | Open |
+| `Debug.pm` redaction path (`DEBUG` levels 1-4) requires `Secrets.pm`, which fails to load (no `1;`) and does not define `redact_obj_log`/`redact_obj_field` yet; nothing imports `Debug.pm` yet | `ConfigServer/Debug.pm`, `ConfigServer/Secrets.pm` | [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1), [`e789a9d76`](https://github.com/Aetherinox/csf-firewall/commit/e789a9d76) | Fixed: `Debug.pm` removed ([`ac5a010a1`](https://github.com/Aetherinox/csf-firewall/commit/ac5a010a1)), `Secrets.pm` completed ([`57c6cbd36`](https://github.com/Aetherinox/csf-firewall/commit/57c6cbd36)) |
+
+### 2026-Q4 Sync (releases 16.00 to 16.04 — through 2026-12-20)
+
+232 commits landed between `0fcf47be1` (2026-09-27) and `109d7a215` (2026-12-20); 193 touch
+`src/` (86 files, +81,689/-48,982 lines). Much of the volume is reformatting: ignoring
+whitespace and blank lines the diff is 77 files, +48,682/-16,022. Five modules were added
+and `Debug.pm` was removed. All 70 Perl files pass `check-syntax` at HEAD.
+
+**CVE fixes.** The fork changelog credits 16.00 with three CVEs. The CVE records list the
+original ConfigServer code as affected with no fixed version. The matching code was
+confirmed by reading official v15.00 (`4793f7c`); no exploit was run.
+
+| CVE (CVSS 4.0) | Problem | Official v15.00 code | Fork fix |
+| -------------- | ------- | -------------------- | -------- |
+| [CVE-2026-65638](https://cve.org/CVERecord?id=CVE-2026-65638) (9.2) | Shell injection through a request URL | `ConfigServer/URLGet.pm:264`, `:283`: single-quoted URL inside a command string run by `open3` | [`edb5bd01f`](https://github.com/Aetherinox/csf-firewall/commit/edb5bd01f) |
+| [CVE-2026-65639](https://cve.org/CVERecord?id=CVE-2026-65639) (9.5) | Root command injection from a configured allow/deny feed | `linefilter` in `lfd.pl:7900` and `csf.pl:3509`: unvalidated `d=`/`s=` port values reach `iptablescmd` / `syscommand` as a shell string | [`1d1bdb41d`](https://github.com/Aetherinox/csf-firewall/commit/1d1bdb41d), [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60), [`2f10b088b`](https://github.com/Aetherinox/csf-firewall/commit/2f10b088b) |
+| [CVE-2026-67402](https://cve.org/CVERecord?id=CVE-2026-67402) (9.2) | `/usr/bin` mapped as CGI; needs Messenger v3 with HTTPS enabled | `apache.https.txt:33`: `ScriptAlias /local-bin /usr/bin` | [`e29d680fd`](https://github.com/Aetherinox/csf-firewall/commit/e29d680fd) |
+
+- None of the fixes is in fork release 15.10, which has the same `open3` strings and
+  `ScriptAlias`; 16.00 is the first fixed release.
+- The fork changelog labels CVE-2026-65638 `fix(csget)`. The clearest match is `URLGet.pm`;
+  `csget.pl` got its own URL quoting in [`c2b1544a0`](https://github.com/Aetherinox/csf-firewall/commit/c2b1544a0).
+- The records also name a separate WebPros-maintained CSF fork, fixed in its 16.30 (first two)
+  and 16.31 (third). Its version numbers are unrelated to Aetherinox 16.x.
+
+**Sponsor license and portal** ([`c7de9b22b`](https://github.com/Aetherinox/csf-firewall/commit/c7de9b22b), [`d12a41b9f`](https://github.com/Aetherinox/csf-firewall/commit/d12a41b9f)). `License.pm` contacts
+`license.configserver.dev` only when `SPONSOR_LICENSE` is set (when csf starts, and from the
+web UI when the cached result is over a day old), and caches the result with a SHA-256 fingerprint of the key. The key is sent in a header, never in a URL.
+Clicking the "Portal" button with a valid license also sends `sponsor.configserver.dev` the CSF
+version, the open `TCP_IN` ports (`TCP6_IN` with IPv6 enabled) and 15 setting values,
+including whether the UI login is weak. `UI_USER` and `UI_PASS` themselves are not sent.
+
+**Known issues at `109d7a215` (static analysis; not run on a live server):**
+
 | Issue | Location | Introduced |
 | ----- | -------- | ---------- |
-| `ServerCheck.pm` has not compiled on `main` since `209005481` (2026-03-01); the 15.10 release copy compiles. At HEAD, `332a26cde` removed the `sub report {` header, leaving the report body at file scope and an unmatched `}` ("Unmatched right curly bracket"). `csf.pl` and `DisplayUI.pm` both `use ConfigServer::ServerCheck`, so on current `main` the `csf` command and the web UI fail to load, and `ConfigServer::ServerCheck::report()` no longer exists for its two callers. Verified by compiling each revision with stub dependencies. | `ConfigServer/ServerCheck.pm:194`; callers `csf.pl:43`, `csf.pl:6321`, `ConfigServer/DisplayUI.pm:44`, `ConfigServer/DisplayUI.pm:1139` | [`209005481`](https://github.com/Aetherinox/csf-firewall/commit/209005481), [`332a26cde`](https://github.com/Aetherinox/csf-firewall/commit/332a26cde) |
-| `GetIPs.pm` no longer defines `getips()` or uses Exporter, but callers still `use ConfigServer::GetIPs qw(getips)`. The import compiles silently and the call dies with `Undefined subroutine`. In Messenger v1 the call sits inside the child's `eval`, so a reCAPTCHA unblock request fails silently (Google returns a hostname). The `whmcheck` call (cPanel, hostname nameservers) will die the same way once `ServerCheck.pm` compiles again. | `ConfigServer/Messenger.pm:535` (`messenger`), `ConfigServer/ServerCheck.pm:1365` (`whmcheck`); unused import in `RBLCheck.pm:37` | [`371ff5eea`](https://github.com/Aetherinox/csf-firewall/commit/371ff5eea) |
-| Same failure mode, older: `ServerCheck.pm` does `use ConfigServer::Sanity qw(sanity)` and calls `sanity()` for each `csf.conf` setting in `firewallcheck`, but `Sanity.pm` no longer exports it (official does). Once `ServerCheck.pm` compiles again, every Server Security Check report will die here. | `ConfigServer/ServerCheck.pm:37`, `ConfigServer/ServerCheck.pm:466` | [`3659719ca`](https://github.com/Aetherinox/csf-firewall/commit/3659719ca) (2026-03-05) |
-| Language hardening from `index.php` was not applied to `index.recaptcha.php`, which still uses `substr(HTTP_ACCEPT_LANGUAGE,0,2)` with `file_exists()`. It still sets `CURLOPT_SSL_VERIFYPEER` to `false` for the Google verify call. | `messenger/index.recaptcha.php` | pre-existing (official) |
-| `Debug.pm` redaction path (`DEBUG` levels 1-4) requires `Secrets.pm`, which fails to load (no `1;`) and does not define `redact_obj_log`/`redact_obj_field` yet; nothing imports `Debug.pm` yet | `ConfigServer/Debug.pm`, `ConfigServer/Secrets.pm` | [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1), [`e789a9d76`](https://github.com/Aetherinox/csf-firewall/commit/e789a9d76) |
+| Setting name typo: the web UI version check reads `URLGET_SSL_DISABLE`, but the setting is `URLGET_SSL_DISABLED`. The opt-out is ignored there, so it always uses HTTPS (fails safe). | `ConfigServer/DisplayUI.pm:5848` | [`e779d13e9`](https://github.com/Aetherinox/csf-firewall/commit/e779d13e9) |
+| The Server Check version lookup still uses plain HTTP when `URLGET = "1"`; the 16.04 switch to `URLGET_SSL_DISABLED` missed it | `ConfigServer/ServerCheck.pm:982` | [`60bfb7346`](https://github.com/Aetherinox/csf-firewall/commit/60bfb7346) |
+| The `URLGET_SSL_DISABLED` comment says HTTPS is required for blocklist downloads, and the 16.03 changelog says plain HTTP is no longer allowed. `urlget()` still accepts `http://` URLs. | `ConfigServer/URLGet.pm:1311`, `csf.conf:1573` | [`a9a2582ea`](https://github.com/Aetherinox/csf-firewall/commit/a9a2582ea) |
+| `DEBUG = "1"` shipped as the `csf.conf` default | `csf.conf:4475` | [`76d7efeaa`](https://github.com/Aetherinox/csf-firewall/commit/76d7efeaa) |
+| `UI_UPGRADE_DISABLE` is read by the web UI but is missing from every `csf*.conf` and from the docs | `ConfigServer/DisplayUI.pm:2962` | [`e0d12c5bc`](https://github.com/Aetherinox/csf-firewall/commit/e0d12c5bc) |
+| `UI_CSRF`, `URLGET_SSL_DISABLED` and `LFD_PROCESS_BIND` are missing from `defaults.txt`, so Server Check shows no default for them (`UI_CSRF` has its own fallback) | `defaults.txt` | - |
+| `index.recaptcha.php` still sets `CURLOPT_SSL_VERIFYPEER` to `false` and uses the unfiltered 2-character language value | `messenger/index.recaptcha.php:16`, `:200` | pre-existing (official) |
+| `LF_APACHE_401_PERM` / `LF_APACHE_404_PERM` are still missing from five platform confs (see Platform-Specific Configurations) | platform confs | [`353bfe2c0`](https://github.com/Aetherinox/csf-firewall/commit/353bfe2c0), [`b3a24e6fd`](https://github.com/Aetherinox/csf-firewall/commit/b3a24e6fd) |
 
 ---
 
@@ -1263,6 +1521,8 @@ All new configuration options added by the Aetherinox fork:
 | `SPONSOR_RELEASE_INSIDERS`| `"0"`   | Enable Insiders release channel                  | -     |
 | `UI_WEBMIN_SHOW_BUTTON_CONFIG` | `"1"` | Show the config button in the Webmin module UI | -     |
 | `LFD_PROCESS_BIND`        | `"0"`   | `1` = only the lfd parent process may check the PID file and stop the daemon; children log and exit individually | -     |
+| `UI_CSRF`                 | `"1"`   | Require a CSRF token for web UI actions that change the server; missing or empty = enabled | -     |
+| `URLGET_SSL_DISABLED`     | `"0"`   | `1` = use plain HTTP for `csf.pl` update checks and downloads | -     |
 
 ---
 
@@ -1346,7 +1606,33 @@ UI commits:
 - [`3c061d50f`](https://github.com/Aetherinox/csf-firewall/commit/3c061d50f) - Config: new `getsingle()`
 - [`371ff5eea`](https://github.com/Aetherinox/csf-firewall/commit/371ff5eea) - GetIPs rewrite (`getips` → `resolve`; see Known Issues)
 - [`e789a9d76`](https://github.com/Aetherinox/csf-firewall/commit/e789a9d76) - New `ConfigServer/Secrets.pm` stub
-- [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1) - New `ConfigServer/Debug.pm` module (HEAD)
+- [`0fcf47be1`](https://github.com/Aetherinox/csf-firewall/commit/0fcf47be1) - New `ConfigServer/Debug.pm` module (removed in `ac5a010a1`)
+
+2026-Q4 sync commits (releases 16.00 to 16.04):
+
+- [`1d1bdb41d`](https://github.com/Aetherinox/csf-firewall/commit/1d1bdb41d) - lfd: advanced rule validation (CVE-2026-65639)
+- [`36f964e60`](https://github.com/Aetherinox/csf-firewall/commit/36f964e60) - New `ConfigServer/LineFilter.pm`, shared by csf and lfd
+- [`2f10b088b`](https://github.com/Aetherinox/csf-firewall/commit/2f10b088b) - lfd: argv iptables commands
+- [`e29d680fd`](https://github.com/Aetherinox/csf-firewall/commit/e29d680fd) - Apache templates: remove `/local-bin` CGI mapping (CVE-2026-67402)
+- [`d7af18ee5`](https://github.com/Aetherinox/csf-firewall/commit/d7af18ee5) - New `ConfigServer/Aegis.pm`, Messenger lockdown
+- [`57c6cbd36`](https://github.com/Aetherinox/csf-firewall/commit/57c6cbd36) - `ConfigServer/Secrets.pm` implemented
+- [`51d5f7806`](https://github.com/Aetherinox/csf-firewall/commit/51d5f7806) - Logger update with secret redaction
+- [`741d9aa61`](https://github.com/Aetherinox/csf-firewall/commit/741d9aa61) - New `ConfigServer/DebugLocal.pm`
+- [`baaaea9bd`](https://github.com/Aetherinox/csf-firewall/commit/baaaea9bd) - New `ConfigServer/Validate.pm`
+- [`c7de9b22b`](https://github.com/Aetherinox/csf-firewall/commit/c7de9b22b) - New `ConfigServer/License.pm` (in a style commit)
+- [`fec1743e3`](https://github.com/Aetherinox/csf-firewall/commit/fec1743e3) - ServerCheck: restore truncated `report`
+- [`b311fbc0c`](https://github.com/Aetherinox/csf-firewall/commit/b311fbc0c) - Fix callers of renamed `GetIPs` / `Sanity` subs
+- [`60bfb7346`](https://github.com/Aetherinox/csf-firewall/commit/60bfb7346) - ServerCheck redesign
+- [`b449d6622`](https://github.com/Aetherinox/csf-firewall/commit/b449d6622) - Web UI CSRF protection (`UI_CSRF`)
+- [`7a8df1315`](https://github.com/Aetherinox/csf-firewall/commit/7a8df1315) - CSRF token rotation
+- [`08472a3cf`](https://github.com/Aetherinox/csf-firewall/commit/08472a3cf) - SSH log spoofing fix
+- [`7c4f675c5`](https://github.com/Aetherinox/csf-firewall/commit/7c4f675c5) - Cloudflare automatic blocks fixed
+- [`cbb17beff`](https://github.com/Aetherinox/csf-firewall/commit/cbb17beff) - URLGet: TLS verification for LWP and wget
+- [`890c43034`](https://github.com/Aetherinox/csf-firewall/commit/890c43034) - csget: HTTPS enforced for updates
+- [`a9a2582ea`](https://github.com/Aetherinox/csf-firewall/commit/a9a2582ea) - New option `URLGET_SSL_DISABLED`
+- [`24c869998`](https://github.com/Aetherinox/csf-firewall/commit/24c869998) - Installer code centralized in `global.sh`
+- [`a547e3c2c`](https://github.com/Aetherinox/csf-firewall/commit/a547e3c2c) - lfd rewrite with fully qualified calls
+- [`109d7a215`](https://github.com/Aetherinox/csf-firewall/commit/109d7a215) - Sanitize upgrade page logs (HEAD)
 
 Refactoring commits:
 
@@ -1354,4 +1640,4 @@ Refactoring commits:
 
 ---
 
-Last updated: 2026-10-02
+Last updated: 2026-12-22
